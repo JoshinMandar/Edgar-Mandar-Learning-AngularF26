@@ -1,69 +1,69 @@
 <h2>{{ isEdit() ? 'Edit Car' : 'Add Car' }}</h2>
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
-  <div>
-    <label>VIN <input #FirstField formControlName="vin" /></label>
-    @if (form.controls.vin.touched) {
-      @if (form.controls.vin.hasError('required')) {
-        <p class="error">VIN is required.</p>
-      }
-      @if (form.controls.vin.hasError('minlength')) {
-        <p class="error">VIN must be at least 5 characters.</p>
-      }
+  <mat-form-field appearance="outline">
+    <mat-label>VIN</mat-label>
+    <input matInput #firstField formControlName="vin" />
+    <mat-hint>At least 5 characters</mat-hint>
+    @if (form.controls.vin.hasError('minlength')) {
+      <mat-error>VIN must be at least 5 characters</mat-error>
     }
-  </div>
+  </mat-form-field>
 
-  <div>
-    <label>Name <input formControlName="name" /></label>
-    @if (form.controls.name.touched) {
-      @if (form.controls.name.hasError('required')) {
-        <p class="error">Name is required.</p>
-      }
-      @if (form.controls.name.hasError('blank')) {
-        <p class="error">Name can't be only spaces.</p>
-      }
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" />
+    @if (form.controls.name.hasError('required')) {
+      <mat-error>Name is required</mat-error>
+    } @else if (form.controls.name.hasError('blank')) {
+      <mat-error>Name can't be only spaces</mat-error>
     }
-  </div>
+  </mat-form-field>
 
-  <div>
-    <label>Made in <input formControlName="madeIn" /></label>
-  </div>
+  <mat-form-field appearance="outline">
+    <mat-label>Made in</mat-label>
+    <mat-select formControlName="madeIn">
+      @for (c of countries; track c) {
+        <mat-option [value]="c">{{ c }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
 
-  <div>
-    <label>Make <input formControlName="carModel" /></label>
-  </div>
+  <mat-form-field appearance="outline">
+    <mat-label>Make</mat-label>
+    <input matInput formControlName="carModel" />
+  </mat-form-field>
 
-  <div>
-    <label>Colour <input formControlName="colour" /></label>
-  </div>
+  <mat-form-field appearance="outline">
+    <mat-label>Colour</mat-label>
+    <input matInput formControlName="colour" />
+  </mat-form-field>
 
-  <!-- Bonus: FormArray of features -->
+  @if (form.hasError('nameSameAsMake')) {
+    <p class="error">Name can't be the same as the make</p>
+  }
+
   <div formArrayName="features">
     <h3>Features</h3>
     @for (ctrl of features.controls; track ctrl; let i = $index) {
-      <div class="feature-row">
-        <input [formControlName]="i" placeholder="e.g. Sunroof" />
-        <button type="button" (click)="removeFeature(i)">Remove</button>
-        @if (ctrl.touched) {
-          @if (ctrl.hasError('required')) {
-            <p class="error">Feature can't be empty.</p>
-          }
-          @if (ctrl.hasError('blank')) {
-            <p class="error">Feature can't be only spaces.</p>
-          }
+      <mat-form-field appearance="outline">
+        <mat-label>Feature</mat-label>
+        <input matInput [formControlName]="i" />
+        @if (ctrl.hasError('required')) {
+          <mat-error>Feature can't be empty</mat-error>
+        } @else if (ctrl.hasError('blank')) {
+          <mat-error>Feature can't be only spaces</mat-error>
         }
-      </div>
+      </mat-form-field>
+      <button matButton type="button" (click)="removeFeature(i)">Remove</button>
     } @empty {
       <p>No features added yet.</p>
     }
-    <button type="button" (click)="addFeature()">Add Feature</button>
+    <button matButton type="button" (click)="addFeature()">Add Feature</button>
   </div>
 
-  @if (form.hasError('nameSameAsMake') && form.controls.name.touched && form.controls.carModel.touched) {
-    <p class="error">Name can't be the same as the make.</p>
-  }
-
-  <button type="submit" [disabled]="form.invalid">
+  <button matButton="filled" type="submit" [disabled]="form.invalid">
     {{ isEdit() ? 'Save Changes' : 'Add Car' }}
   </button>
+  <a matButton="outlined" routerLink="/cars">Cancel</a>
 </form>

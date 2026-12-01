@@ -4,7 +4,11 @@ import {
 import {
   AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators,
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 import { carList } from '../service/car';
 
 export function notBlank(control: AbstractControl): ValidationErrors | null {
@@ -22,7 +26,7 @@ export const nameNotSameAsMake: ValidatorFn = (group: AbstractControl): Validati
 
 @Component({
   selector: 'app-car-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   templateUrl: './car-form.html',
   styleUrl: './car-form.css',
 })
@@ -35,6 +39,8 @@ export class CarForm {
   id = input<string>();
   protected isEdit = computed(() => this.id() !== undefined);
 
+  countries = ['Japan', 'USA', 'Germany', 'Korea', 'Italy'];
+
   form = this.fb.nonNullable.group(
     {
       vin: ['', [Validators.minLength(5)]],
@@ -42,11 +48,10 @@ export class CarForm {
       madeIn: ['Japan'],
       carModel: ['Toyota'],
       colour: ['black'],
-      features: this.fb.nonNullable.array<string>([]),   //bunos
+      features: this.fb.nonNullable.array<string>([]),
     },
     { validators: nameNotSameAsMake },
   );
-
 
   get features() {
     return this.form.controls.features;
@@ -62,7 +67,6 @@ export class CarForm {
     this.features.removeAt(index);
   }
 
-
   private editingCar = computed(() => {
     const rawId = this.id();
     if (rawId === undefined) return undefined;
@@ -70,8 +74,6 @@ export class CarForm {
   });
 
   constructor() {
-
-    //GReuired
     afterNextRender(() => {
       this.firstField()?.nativeElement.focus();
     });
@@ -90,6 +92,7 @@ export class CarForm {
       });
     });
   }
+
   onSubmit() {
     if (this.form.invalid) return;
     const value = this.form.getRawValue();
