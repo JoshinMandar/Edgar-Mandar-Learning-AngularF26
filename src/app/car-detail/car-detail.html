@@ -17,7 +17,7 @@
   <button matIconButton type="button"
           [attr.aria-label]="saved.isSaved(c.id) ? 'Unsave car' : 'Save car'"
           [matTooltip]="saved.isSaved(c.id) ? 'Unsave car' : 'Save car'"
-          (click)="saved.toggle(c.id)">
+          (click)="toggleSave(c.id)">
     <mat-icon>{{ saved.isSaved(c.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
   </button>
   <a matButton="filled" [routerLink]="['/cars/edit', c.id]">Edit</a>

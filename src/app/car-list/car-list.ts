@@ -6,6 +6,7 @@ import {USER_TOKEN,} from '../app-token';
 import { DecimalPipe } from '@angular/common';
 import { Highligh } from '../directives/highligh';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -23,10 +24,12 @@ export class CarList {
  protected carList=inject(carList).carList;
 
  private service = inject(carList);
+  private snackBar = inject(MatSnackBar);
 
 
   carEvent(event: ContentEvent): void {
     this.service.removeCar(event.id);
+    this.snackBar.open('Car deleted', 'OK', { duration: 2000 });
   }
 
   protected readonly CarList = carList;

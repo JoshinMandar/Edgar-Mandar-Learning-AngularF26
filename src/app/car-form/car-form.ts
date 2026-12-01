@@ -10,7 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { carList } from '../service/car';
-
+import { MatSnackBar } from '@angular/material/snack-bar';
 export function notBlank(control: AbstractControl): ValidationErrors | null {
   const v = control.value;
   return typeof v === 'string' && v.length > 0 && v.trim().length === 0
@@ -34,6 +34,7 @@ export class CarForm {
   private fb = inject(FormBuilder);
   private service = inject(carList);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
   private firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
 
   id = input<string>();
@@ -101,11 +102,13 @@ export class CarForm {
     if (rawId !== undefined) {
       const id = Number(rawId);
       this.service.updateCar({ id, ...value });
+      this.snackBar.open('Car updated', 'OK', { duration: 2000 });
       this.router.navigate(['/cars', id]);
     } else {
       const list = this.service.carList();
       const id = Math.min(0, ...list.map(c => c.id)) - 1;
       this.service.addCar({ id, ...value });
+      this.snackBar.open('Car added', 'OK', { duration: 2000 });
       this.form.reset();
       this.features.clear();
     }
