@@ -1,20 +1,23 @@
 @if (errors.message(); as msg) {
   <div class="error-banner">
     <span>{{ msg }}</span>
-    <button type="button" (click)="errors.clear()">Dismiss</button>
+    <button matButton type="button" (click)="errors.clear()">Dismiss</button>
   </div>
 }
-<nav>
-  <a routerLink="/cars">Cars</a>
-  <a routerLink="/cars/new">Add Car</a>
-  <a routerLink="/saved">Saved</a>
-  <button type="button" (click)="lock.toggle()">
+
+<mat-toolbar>
+  <span>Car List</span>
+  <span class="spacer"></span>
+  <a matButton routerLink="/cars">Cars</a>
+  <a matButton routerLink="/cars/new">Add Car</a>
+  <a matButton routerLink="/saved">Saved</a>
+  <button matButton="outlined" type="button" (click)="lock.toggle()">
     {{ lock.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
   </button>
   @if (loading.isLoading()) {
-    <span>Loading....................</span>
+    <span>Loading...</span>
   }
-</nav>
+</mat-toolbar>
 
 <div class="container">
   <router-outlet />

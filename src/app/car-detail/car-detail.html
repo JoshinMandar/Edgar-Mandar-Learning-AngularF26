@@ -3,7 +3,7 @@
   <p>Model: {{ c.carModel | titlecase }}</p>
   @if (c.madeIn) {<p>Made in: {{ c.madeIn }}</p>}
   @if (c.colour) {<p>Colour: {{ c.colour | titlecase }}</p>}
-  @if (c.vin) {<p>VIN: {{ c.vin | makeCountry | uppercase}}</p>}
+  @if (c.vin) {<p>VIN: {{ c.vin | makeCountry | uppercase }}</p>}
 
   @if (c.features?.length) {
     <h3>Features</h3>
@@ -14,11 +14,14 @@
     </ul>
   }
 
-  <button type="button" (click)="saved.toggle(c.id)">
-    {{ saved.isSaved(c.id) ? 'Unsave' : 'Save' }}
+  <button matIconButton type="button"
+          [attr.aria-label]="saved.isSaved(c.id) ? 'Unsave car' : 'Save car'"
+          [matTooltip]="saved.isSaved(c.id) ? 'Unsave car' : 'Save car'"
+          (click)="saved.toggle(c.id)">
+    <mat-icon>{{ saved.isSaved(c.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
   </button>
-  <a [routerLink]="['/cars/edit', c.id]">Edit</a>
+  <a matButton="filled" [routerLink]="['/cars/edit', c.id]">Edit</a>
 } @else {
   <p>No car found with id {{ id() }}.</p>
 }
-<a routerLink="/cars">Back to list</a>
+<a matButton="outlined" routerLink="/cars">Back to list</a>

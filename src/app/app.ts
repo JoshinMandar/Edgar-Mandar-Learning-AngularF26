@@ -1,15 +1,16 @@
-import { Component,inject } from '@angular/core';
-import {Car} from './model/car';
-import {CarList} from './car-list/car-list';
-import {RouterLink, RouterOutlet} from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
 import { EditLock } from './service/edit-lock';
 import { LoadingService } from './service/loading';
 import { ErrorService } from './service/error';
+
 @Component({
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, MatToolbarModule, MatButtonModule],
 })
 export class App {
   protected title = 'Car type';
@@ -17,7 +18,6 @@ export class App {
   protected loading = inject(LoadingService);
   protected errors = inject(ErrorService);
 }
-
  /* protected carList: Car []   = [
     {
       vin: '1234567890',

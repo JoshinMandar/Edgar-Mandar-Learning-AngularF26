@@ -1,22 +1,32 @@
-<div class="Car-card">
-  <h3><a [routerLink]="['/cars', car().id]">{{ car().name | truncate:15 }}</a></h3>
-  <p>Make: {{ car().carModel | titlecase }}</p>
-  @switch (car().carModel| titlecase) {
-    @case ('Honda') { <span class="Honda">Civic </span> }
-    @case ('Toyota') { <span class="Toyota">Supra </span> }
-    @case ('Ford') { <span class="Ford">Raptors </span> }
-    @default {
-      <span class="badge">Others</span>
-    }
-  }
-  @if (car().colour) {
-    <p class="Colour">Car Colour Available</p>
-  } @else {
-    <p class="Not Availabe">Not Avaialbe</p>
-  }
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      <a [routerLink]="['/cars', car().id]">{{ car().name | truncate:15 }}</a>
+    </mat-card-title>
+    <mat-card-subtitle>Make: {{ car().carModel | titlecase }}</mat-card-subtitle>
+  </mat-card-header>
 
-  <a [routerLink]="['/cars/edit', car().id]">Edit</a>
-  <button type="button"
-          [appConfirm]="'Delete ' + car().name + '?'"
-          (confirmed)="removeCar()">Delete</button>
-</div>
+  <mat-card-content>
+    @switch (car().carModel | titlecase) {
+      @case ('Honda') { <span class="Honda">Civic</span> }
+      @case ('Toyota') { <span class="Toyota">Supra</span> }
+      @case ('Ford') { <span class="Ford">Raptors</span> }
+      @default { <span class="badge">Others</span> }
+    }
+    @if (car().colour) {
+      <p>Car Colour Available</p>
+    } @else {
+      <p>Not Available</p>
+    }
+  </mat-card-content>
+
+  <mat-card-actions>
+    <a matButton [routerLink]="['/cars/edit', car().id]">Edit</a>
+    <button matIconButton type="button" aria-label="Delete car"
+            matTooltip="Delete this car"
+            [appConfirm]="'Delete ' + car().name + '?'"
+            (confirmed)="removeCar()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

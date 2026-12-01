@@ -124,3 +124,11 @@ written to storage; editing or deleting an API car only changes it in memory unt
 Primary colour: `#B56CFF`
 
 I choose this colour because its my bestfriend favourite colour and it give the car more bold lights.
+
+## Part 3
+| Components nd where I used it 
+Toolbar: App
+Button: App, Car List Item, Car Detail, Car Form
+Tooltip: Car List Item, Car Detail
+Icon: Car List Item, Car Detail
+Card: Car List Item

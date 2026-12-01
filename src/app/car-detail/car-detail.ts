@@ -1,12 +1,15 @@
 import { Component, computed, inject, input, numberAttribute, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { carList } from '../service/car';
 import { MakeCountryPipe } from '../pipes/make-country-pipe';
 import { SavedService } from '../service/saved-service';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, UpperCasePipe, MakeCountryPipe],
+  imports: [RouterLink, TitleCasePipe, UpperCasePipe, MakeCountryPipe, MatButtonModule, MatIconModule, MatTooltipModule],
   selector: 'app-car-detail',
   styleUrl: './car-detail.css',
   templateUrl: './car-detail.html',
