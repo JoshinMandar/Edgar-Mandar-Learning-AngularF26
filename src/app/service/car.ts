@@ -17,7 +17,7 @@ export class carList {
       parse: (raw: unknown): Car[] => {
         const results = (raw as ApiCarResponse | null)?.Results;
         if (!Array.isArray(results)) return [];
-        return results.filter(isApiCarModel).slice(0, 20).map(toCar);},
+        return results.filter(isApiCarModel).map(toCar);},
       defaultValue: [],
     },
   );

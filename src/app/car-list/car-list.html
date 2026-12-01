@@ -15,9 +15,21 @@
         <option value="za">Z to A</option>
       </select>
     </label>
-    @for (car of sortedCars(); track car.id) {
+    @for (car of pagedCars(); track car.id) {
       <app-car-list-item [car]="car" highlightColor="#FDE7C8" (contentEvent)="carEvent($event)"/>} @empty {
       <p>NO CARRRSSSSSSSS!</p>}
+
+    <mat-paginator
+      [length]="sortedCars().length"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[5, 10, 20]"
+      [showFirstLastButtons]="true"
+      (page)="onPage($event)"
+      aria-label="Select page of cars"
+    />
+
+
     <h2>Black cars</h2>
     @for (car of blackCars(); track car.id) {
       <p appHighlight>{{ car.name }} -  {{ car.colour }}</p>}

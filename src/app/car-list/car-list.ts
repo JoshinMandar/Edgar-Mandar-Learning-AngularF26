@@ -1,16 +1,18 @@
-import { Component, computed, inject} from '@angular/core';
+import { Component, computed, inject,signal} from '@angular/core';
 import { Preferences, SortOrder } from '../service/preferences';
 import {CarListItem, ContentEvent} from '../car-list-item/car-list-item';
 import {carList} from '../service/car';
 import {USER_TOKEN,} from '../app-token';
 import { DecimalPipe } from '@angular/common';
 import { Highligh } from '../directives/highligh';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
   imports: [
     CarListItem,
     DecimalPipe,
-    Highligh
+    Highligh,
+    MatPaginatorModule
   ],
   selector: 'app-car-list',
   styleUrl: './car-list.css',
@@ -43,10 +45,25 @@ export class CarList {
       case 'az': return [...list].sort((a, b) => a.name.localeCompare(b.name));
       case 'za': return [...list].sort((a, b) => b.name.localeCompare(a.name));
       default: return list;
+
+
     }
   });
+  pageIndex = signal(0);
+  pageSize = signal(10);
 
-  setSortOrder(value: string): void {
-    this.prefs.setSortOrder(value as SortOrder);
+  onPage(e: PageEvent) {
+    this.pageIndex.set(e.pageIndex);
+    this.pageSize.set(e.pageSize);
   }
-}
+
+  protected pagedCars = computed(() => {
+    const start = this.pageIndex() * this.pageSize();
+    return this.sortedCars().slice(start, start + this.pageSize());
+  });
+
+    setSortOrder(value: string): void {
+      this.prefs.setSortOrder(value as SortOrder);
+      this.pageIndex.set(0);
+    }
+  }

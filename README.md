@@ -132,3 +132,8 @@ Button: App, Car List Item, Car Detail, Car Form
 Tooltip: Car List Item, Car Detail
 Icon: Car List Item, Car Detail
 Card: Car List Item
+
+## part 4
+### Pagination
+
+I used client-side pagination because my API does not support paging.
