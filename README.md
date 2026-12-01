@@ -137,3 +137,10 @@ Card: Car List Item
 ### Pagination
 
 I used client-side pagination because my API does not support paging.
+
+## Going further
+Desktop
+![img_4.png](img_4.png)
+
+Cellphone
+![img_2.png](img_2.png) 

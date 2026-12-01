@@ -5,20 +5,42 @@
   </div>
 }
 
-<mat-toolbar>
-  <span>Car List</span>
-  <span class="spacer"></span>
-  <a matButton routerLink="/cars">Cars</a>
-  <a matButton routerLink="/cars/new">Add Car</a>
-  <a matButton routerLink="/saved">Saved</a>
-  <button matButton="outlined" type="button" (click)="lock.toggle()">
-    {{ lock.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
-  </button>
-  @if (loading.isLoading()) {
-    <span>Loading...</span>
-  }
-</mat-toolbar>
+<mat-sidenav-container>
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list (click)="drawer.close()">
+      <a mat-list-item routerLink="/cars">Cars</a>
+      <a mat-list-item routerLink="/cars/new">Add Car</a>
+      <a mat-list-item routerLink="/saved">Saved</a>
+      <button mat-list-item type="button" (click)="lock.toggle()">
+        {{ lock.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+      </button>
+    </mat-nav-list>
+  </mat-sidenav>
 
-<div class="container">
-  <router-outlet />
-</div>
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset()) {
+        <button matIconButton aria-label="Open menu" (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span>Car List</span>
+      <span class="spacer"></span>
+      @if (!isHandset()) {
+        <a matButton routerLink="/cars">Cars</a>
+        <a matButton routerLink="/cars/new">Add Car</a>
+        <a matButton routerLink="/saved">Saved</a>
+        <button matButton="outlined" type="button" (click)="lock.toggle()">
+          {{ lock.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+        </button>
+      }
+      @if (loading.isLoading()) {
+        <span>Loading...</span>
+      }
+    </mat-toolbar>
+
+    <div class="container">
+      <router-outlet />
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

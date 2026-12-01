@@ -1,7 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
 import { EditLock } from './service/edit-lock';
 import { LoadingService } from './service/loading';
 import { ErrorService } from './service/error';
@@ -10,13 +16,22 @@ import { ErrorService } from './service/error';
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
-  imports: [RouterOutlet, RouterLink, MatToolbarModule, MatButtonModule],
+  imports: [
+    RouterOutlet, RouterLink, MatToolbarModule, MatButtonModule,
+    MatIconModule, MatSidenavModule, MatListModule,
+  ],
 })
 export class App {
   protected title = 'Car type';
   protected lock = inject(EditLock);
   protected loading = inject(LoadingService);
   protected errors = inject(ErrorService);
+  private breakpoints = inject(BreakpointObserver);
+
+  isHandset = toSignal(
+    this.breakpoints.observe(Breakpoints.Handset).pipe(map((r) => r.matches)),
+    { initialValue: false },
+  );
 }
  /* protected carList: Car []   = [
     {
