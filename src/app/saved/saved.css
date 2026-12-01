@@ -4,13 +4,12 @@
 }
 
 .saved-list li {
-  background: #fff;
-  border: 1px solid #d9dee3;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
   border-radius: 8px;
   padding: 10px 16px;
   margin-bottom: 8px;
 }
-
 .saved-list a {
   color: #1f3a5f;
   font-weight: 600;

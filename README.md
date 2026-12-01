@@ -116,3 +116,11 @@ running on the page can read it.
 Bonus: cars added with the Add Car form are kept in their own list and stored under
 `car-explorer.myCars`, so they survive a refresh. Cars from the API are never
 written to storage; editing or deleting an API car only changes it in memory until the next page load.
+
+
+
+## Angular Material
+
+Primary colour: `#B56CFF`
+
+I choose this colour because its my bestfriend favourite colour and it give the car more bold lights.
